@@ -1,26 +1,125 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+@import "leaflet/dist/leaflet.css";
+
+/* ----------------- Base Theme ----------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.5rem;
+
+  /* Background & text */
+  --background: 255 100% 98%;
+  --foreground: 220 15% 15%;
+
+  --card: 255 100% 100%;
+  --card-foreground: 220 15% 15%;
+
+  /* Primary / secondary */
+  --primary: 158 68% 36%;
+  /* emerald-600 */
+  --primary-foreground: 0 0% 100%;
+  /* keep secondary same as primary or set as needed */
+  --secondary: 204 55% 46%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 204 55% 46%;
+  /* #3986AC teal */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Input & borders */
+  --border: 210 15% 85%;
+  --input: 210 15% 90%;
+  --input-foreground: 220 15% 15%;
+  --ring: 158 68% 36%;
+  /* emerald-600 focus ring */
+
+  /* Sidebar */
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 220 15% 15%;
+  --sidebar-primary: 158 68% 36%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 204 55% 46%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 210 15% 85%;
+  --sidebar-ring: 158 68% 36%;
+
+  /* Chart colors */
+  --chart-1: 158 68% 36%;
+  /* emerald */
+  --chart-2: 204 55% 46%;
+  /* teal hover/accent */
+  --chart-3: 204 55% 46%;
+  /* teal accent */
+  --chart-4: 0 70% 50%;
+  /* red */
+  --chart-5: 300 65% 55%;
+  /* purple */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: 220 15% 10%;
+  --foreground: 0 0% 98%;
+
+  --card: 220 15% 12%;
+  --card-foreground: 0 0% 98%;
+
+  --primary: 158 68% 36%;
+  /* emerald-600 */
+  --primary-foreground: 0 0% 100%;
+  /* optional */
+  --secondary: 204 55% 46%;
+  --secondary-foreground: 0 0% 0%;
+  --accent: 204 55% 46%;
+  /* #3986AC teal */
+  --accent-foreground: 0 0% 0%;
+  --destructive: 0 60% 40%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Input & borders */
+  --border: 220 15% 25%;
+  --input: 220 15% 20%;
+  --input-foreground: 0 0% 98%;
+
+  /* Sidebar */
+  --sidebar-background: 220 15% 12%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-primary: 158 68% 36%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 204 55% 46%;
+  --sidebar-accent-foreground: 0 0% 0%;
+  --sidebar-border: 220 15% 25%;
+  --sidebar-ring: 158 68% 36%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+/* ----------------- Base Layer ----------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ----------------- Custom Search Clear Button ----------------- */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: block;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%239CA3AF" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+/* ----------------- HTML Font ----------------- */
+html {
+  font-family: var(--font-lexend);
 }
